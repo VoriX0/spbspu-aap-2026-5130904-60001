@@ -2,6 +2,7 @@
 #include <cmath>
 #include <stdexcept>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 namespace sudakov
 {
@@ -12,6 +13,11 @@ namespace sudakov
     {
       throw std::invalid_argument("Invalid rectangle size");
     }
+  }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 
   double Rectangle::getArea() const

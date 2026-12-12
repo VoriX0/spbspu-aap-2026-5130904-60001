@@ -2,6 +2,7 @@
 #include <cmath>
 #include <stdexcept>
 #include "base-types.hpp"
+#include "shape.hpp"
 
 namespace sudakov
 {
@@ -14,6 +15,11 @@ namespace sudakov
     {
       throw std::invalid_argument("Invalid diamond diagonals");
     }
+  }
+
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
   }
 
   double Diamond::getArea() const
